@@ -1,4 +1,647 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://roko191.github.io//blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://roko191.github.io//blog/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-05-20T21:40:36+00:00</updated><id>https://roko191.github.io//blog/feed.xml</id><title type="html">ROKO191.GITHUB.IO/BLOG</title><subtitle>Personal blog by Roko191</subtitle><author><name>Roko191</name></author><entry><title type="html">Using Kvaser Memorator log files</title><link href="https://roko191.github.io//blog/2026/05/20/using-kvaser-memorator-log-files/" rel="alternate" type="text/html" title="Using Kvaser Memorator log files" /><published>2026-05-20T00:00:00+00:00</published><updated>2026-05-20T00:00:00+00:00</updated><id>https://roko191.github.io//blog/2026/05/20/using-kvaser-memorator-log-files</id><content type="html" xml:base="https://roko191.github.io//blog/2026/05/20/using-kvaser-memorator-log-files/"><![CDATA[<p>We use Kvaser Memorator devices on our Formula Student car and needed a way to extract logged data and use it in our custom telemetry application. When thinking through the implementation, two core questions came up:</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://roko191.github.io//blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://roko191.github.io//blog/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-03T22:00:06+00:00</updated><id>https://roko191.github.io//blog/feed.xml</id><title type="html">ROKO191.GITHUB.IO/BLOG</title><subtitle>Personal blog by Roko191</subtitle><author><name>Roko191</name></author><entry><title type="html">Upgrading Nextcloud from 21 to 35 (and Ubuntu 20.04 to 24.04)</title><link href="https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35/" rel="alternate" type="text/html" title="Upgrading Nextcloud from 21 to 35 (and Ubuntu 20.04 to 24.04)" /><published>2026-12-03T00:00:00+00:00</published><updated>2026-12-03T00:00:00+00:00</updated><id>https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35</id><content type="html" xml:base="https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35/"><![CDATA[<p>The Formula Student team I’m part of runs a self-hosted Nextcloud for files, Deck boards, calendars and Talk. It was stuck on Nextcloud 21.0.9 running on PHP 7.4 and Ubuntu 20.04.6 LTS, all three long out of support.</p>
+
+<p>Nextcloud can’t skip major versions, so getting to the current release means fourteen upgrades in a row, plus two Ubuntu release upgrades in between to get a PHP that newer Nextcloud versions accept. I didn’t want to try that for the first time on a server people use every day, so I rebuilt the same stack in a VM and rehearsed the whole path there. These are my notes from it.</p>
+
+<p>Where it ended up:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th> </th>
+      <th>Before</th>
+      <th>After</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Nextcloud</td>
+      <td>21.0.9</td>
+      <td>35.0.3</td>
+    </tr>
+    <tr>
+      <td>PHP</td>
+      <td>7.4</td>
+      <td>8.3</td>
+    </tr>
+    <tr>
+      <td>Ubuntu</td>
+      <td>20.04</td>
+      <td>24.04</td>
+    </tr>
+    <tr>
+      <td>MariaDB</td>
+      <td>10.3</td>
+      <td>10.11</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The order of operations:</p>
+
+<ol>
+  <li>Nextcloud 21 → 25 on PHP 7.4</li>
+  <li>Ubuntu 20.04 → 22.04, PHP 7.4 → 8.1</li>
+  <li>Nextcloud 25 → 32</li>
+  <li>Ubuntu 22.04 → 24.04, PHP 8.1 → 8.3</li>
+  <li>Nextcloud 32 → 35</li>
+</ol>
+
+<h2 id="the-test-environment">The test environment</h2>
+
+<p>The VM runs a fresh install of the same versions as the real server, on a BTRFS root so I can snapshot before every step and roll back if a hop goes wrong.</p>
+
+<p>All the apps from the real server are installed except <em>Group folders</em>, which I couldn’t find in the app store for version 21. The user groups match the real ones, and a small script fills each group with five generic users:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+</pre></td><td class="rouge-code"><pre><span class="c">#!/bin/bash</span>
+
+<span class="nb">cd</span> /var/www/html/nextcloud
+<span class="nb">export </span><span class="nv">OC_PASS</span><span class="o">=</span><span class="s1">'&lt;strong-password&gt;'</span>
+
+<span class="nb">groups</span><span class="o">=(</span><span class="s2">"Business &amp; Marketing"</span> <span class="s2">"DAE"</span> <span class="s2">"Interns"</span> <span class="s2">"Electronics"</span> <span class="s2">"Composites"</span>
+        <span class="s2">"Design"</span> <span class="s2">"Management"</span> <span class="s2">"Members"</span> <span class="s2">"Powertrain"</span> <span class="s2">"Team Leads"</span> <span class="s2">"Vehicle Dynamics"</span><span class="o">)</span>
+
+<span class="k">for </span>g <span class="k">in</span> <span class="s2">"</span><span class="k">${</span><span class="nv">groups</span><span class="p">[@]</span><span class="k">}</span><span class="s2">"</span><span class="p">;</span> <span class="k">do
+  </span><span class="nv">slug</span><span class="o">=</span><span class="s2">"</span><span class="si">$(</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$g</span><span class="s2">"</span> | <span class="nb">tr</span> <span class="s1">'A-Z '</span> <span class="s1">'a-z_'</span> | <span class="nb">tr</span> <span class="nt">-cd</span> <span class="s1">'a-z0-9_'</span> | <span class="nb">tr</span> <span class="nt">-s</span> <span class="s1">'_'</span><span class="si">)</span><span class="s2">"</span>
+  <span class="k">for </span>i <span class="k">in </span>1 2 3 4 5<span class="p">;</span> <span class="k">do
+    </span><span class="nb">sudo</span> <span class="nt">-u</span> www-data <span class="nb">env </span><span class="nv">OC_PASS</span><span class="o">=</span><span class="s2">"</span><span class="nv">$OC_PASS</span><span class="s2">"</span> php occ user:add <span class="se">\</span>
+      <span class="nt">--password-from-env</span> <span class="nt">--display-name</span><span class="o">=</span><span class="s2">"</span><span class="nv">$g</span><span class="s2"> User </span><span class="nv">$i</span><span class="s2">"</span> <span class="nt">--group</span><span class="o">=</span><span class="s2">"</span><span class="nv">$g</span><span class="s2">"</span> <span class="s2">"</span><span class="k">${</span><span class="nv">slug</span><span class="k">}</span><span class="s2">_user</span><span class="nv">$i</span><span class="s2">"</span>
+  <span class="k">done
+done</span>
+
+<span class="c"># Check: 11 groups x 5 users + admin = 56</span>
+<span class="c"># sudo -u www-data php occ user:list | wc -l</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>For an upgrade test I only needed real rows in the database, so I skipped copying the per-group permissions and sharing settings. Deck got four boards with generic tasks.</p>
+
+<h2 id="the-procedure-for-every-hop">The procedure for every hop</h2>
+
+<ol>
+  <li>Turn maintenance mode on.</li>
+  <li>Stop the database and web server.</li>
+  <li>Take a BTRFS snapshot.</li>
+  <li>Start the database and web server, turn maintenance mode off.</li>
+  <li>In the web UI, start the update and let it download the new release.</li>
+  <li>Run the actual upgrade from the console with <code class="language-plaintext highlighter-rouge">sudo -u www-data php occ upgrade</code>.</li>
+  <li>Run the post-upgrade commands below.</li>
+  <li>Diff <code class="language-plaintext highlighter-rouge">apps_list</code> and <code class="language-plaintext highlighter-rouge">users_list</code> against the previous version.</li>
+  <li>Check files and Deck in the browser. Files should be fine since Nextcloud never touches them.</li>
+  <li>Compare the warnings on the admin overview page. If nothing new shows up, the hop is good.</li>
+  <li>Delete the snapshot and move on to the next version.</li>
+</ol>
+
+<p>Post-upgrade commands:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre></td><td class="rouge-code"><pre><span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ status
+<span class="nb">sudo tail</span> <span class="nt">-n</span> 30 data/nextcloud.log
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ db:add-missing-indices
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ maintenance:repair <span class="nt">--include-expensive</span>
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ user:list <span class="o">&gt;</span> ~/nextcloud/&lt;version&gt;/users_list
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ app:list <span class="o">&gt;</span> ~/nextcloud/&lt;version&gt;/apps_list
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ maintenance:mode <span class="nt">--off</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<blockquote>
+  <p><strong>Use the CLI updater:</strong> <code class="language-plaintext highlighter-rouge">sudo -u www-data php updater/updater.phar</code>. I used the web updater for the download step on most hops and it broke on 31 → 32 (more on that below). The CLI updater also didn’t seem to trip over the “extra files” check that the web one kept failing.</p>
+</blockquote>
+
+<h2 id="before-the-first-hop">Before the first hop</h2>
+
+<p>One error had to be fixed before Nextcloud would upgrade at all:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre>PHP configuration option output_buffering must be disabled
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="nb">grep</span> <span class="nt">-n</span> <span class="s1">'^output_buffering'</span> /etc/php/7.4/cli/php.ini /etc/php/7.4/apache2/php.ini
+<span class="nb">sudo sed</span> <span class="nt">-i</span> <span class="s1">'s/^output_buffering *=.*/output_buffering = 0/'</span> /etc/php/7.4/cli/php.ini /etc/php/7.4/apache2/php.ini
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>The rest of the overview page was the usual list for a test box: no HTTPS, <code class="language-plaintext highlighter-rouge">.well-known</code> redirects not set up, no memory cache, no SVG support in imagick. None of it blocks an upgrade.</p>
+
+<h2 id="nextcloud-21--25">Nextcloud 21 → 25</h2>
+
+<p>21 → 22, 22 → 23 and 23 → 24 went through with no issues. On the first one, Nextcloud itself recommended running the upgrade through <code class="language-plaintext highlighter-rouge">occ</code> because the instance has around 50 users and a browser upgrade can time out on installs that size. The real server has more users than the VM, so I’ll follow that advice there too.</p>
+
+<p>On 24 → 25 the updater complained that <code class="language-plaintext highlighter-rouge">dist</code>, which is part of Nextcloud’s own file set, was an extra file. I moved it somewhere else temporarily and put it back after the post-upgrade steps. <strong>Don’t delete it.</strong> Nextcloud won’t work without it.</p>
+
+<p>Two bundled apps disappeared in 25, both expected:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">accessibility</code>: removed, its settings moved into theming.</li>
+  <li><code class="language-plaintext highlighter-rouge">files_videoplayer</code>: removed, the viewer plays video on its own now.</li>
+</ul>
+
+<p>Everything else survived. Calendar, Contacts, Deck, Mail, Polls, Preview Generator and Nextcloud Office were all bumped to 25-compatible versions, and <code class="language-plaintext highlighter-rouge">related_resources</code> was added and enabled.</p>
+
+<p>The overview page in 25 had two new entries. Running without HTTPS now counts as an error, which I ignored on the VM since the real server uses HTTPS. The other is a notice about PHP 7.4: Nextcloud 26 needs a newer PHP, so the updater won’t offer it until the OS is upgraded.</p>
+
+<h2 id="ubuntu-2004--2204">Ubuntu 20.04 → 22.04</h2>
+
+<p>Preparation:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td><td class="rouge-code"><pre>dpkg <span class="nt">-l</span> | <span class="nb">awk</span> <span class="s1">'/^ii +php7\.4/{print $2}'</span> <span class="o">&gt;</span> ~/php74-packages.txt   <span class="c"># PHP packages to reinstall for 8.1</span>
+<span class="nb">ls</span> /etc/apt/sources.list.d/                                       <span class="c"># third-party repos (e.g. ondrej/php) can block the upgrade</span>
+<span class="nb">df</span> <span class="nt">-h</span> /                                                           <span class="c"># you need several GB free</span>
+<span class="nb">cat</span> /etc/fstab <span class="o">&gt;</span> ~/fstab.before
+<span class="nb">cd</span> /var/www/html/nextcloud
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ maintenance:mode <span class="nt">--on</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>Then a BTRFS snapshot, and the upgrade itself:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="rouge-code"><pre><span class="nb">sudo </span>apt update <span class="o">&amp;&amp;</span> <span class="nb">sudo </span>apt full-upgrade
+<span class="nb">sudo </span>reboot
+
+tmux                     <span class="c"># so the upgrade survives an SSH disconnect</span>
+<span class="nb">sudo </span><span class="k">do</span><span class="nt">-release-upgrade</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>When it asked about modified config files I kept the existing versions (the default).</p>
+
+<p>Checks after the reboot:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre></td><td class="rouge-code"><pre>lsb_release <span class="nt">-d</span>                                  <span class="c"># Ubuntu 22.04.x</span>
+diff ~/fstab.before /etc/fstab                  <span class="c"># should be identical</span>
+systemctl status mariadb <span class="nt">--no-pager</span> | <span class="nb">head</span> <span class="nt">-5</span>   <span class="c"># MariaDB 10.6</span>
+<span class="nb">sudo </span>mariadb-upgrade                            <span class="c"># in case the tables weren't upgraded</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>This one went through without a single problem.</p>
+
+<h2 id="php-74--81">PHP 7.4 → 8.1</h2>
+
+<p>The release upgrade brings PHP 8.1, but the PHP modules have to be reinstalled, Apache has to be switched over, and <code class="language-plaintext highlighter-rouge">output_buffering</code> and <code class="language-plaintext highlighter-rouge">memory_limit</code> have to be set again in the new <code class="language-plaintext highlighter-rouge">php.ini</code>.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+</pre></td><td class="rouge-code"><pre><span class="c"># What's installed after the OS upgrade</span>
+php <span class="nt">-v</span> | <span class="nb">head</span> <span class="nt">-1</span>
+dpkg <span class="nt">-l</span> | <span class="nb">awk</span> <span class="s1">'/^ii +(lib.*-)?php/{print $2, $3}'</span>
+
+<span class="c"># Install the 8.1 version of every saved package, skipping ones that no longer exist (e.g. php8.1-json)</span>
+<span class="nb">sed</span> <span class="s1">'s/php7\.4/php8.1/'</span> ~/php74-packages.txt | <span class="k">while </span><span class="nb">read</span> <span class="nt">-r</span> p<span class="p">;</span> <span class="k">do </span>apt-cache policy <span class="s2">"</span><span class="nv">$p</span><span class="s2">"</span> | <span class="nb">grep</span> <span class="nt">-q</span> <span class="s1">'Candidate: [^(]'</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="s2">"</span><span class="nv">$p</span><span class="s2">"</span> <span class="o">||</span> <span class="nb">echo</span> <span class="s2">"skipped: </span><span class="nv">$p</span><span class="s2">"</span> <span class="o">&gt;</span>&amp;2<span class="p">;</span> <span class="k">done</span> | xargs <span class="nb">sudo </span>apt <span class="nb">install</span> <span class="nt">-y</span>
+
+<span class="c"># The Apache module isn't in the list because its name doesn't start with php7.4</span>
+<span class="nb">sudo </span>apt <span class="nb">install</span> <span class="nt">-y</span> libapache2-mod-php8.1
+
+<span class="nb">sudo </span>a2dismod php7.4
+<span class="nb">sudo </span>a2enmod php8.1
+<span class="nb">sudo </span>systemctl restart apache2
+
+php <span class="nt">-v</span> | <span class="nb">head</span> <span class="nt">-1</span>
+apache2ctl <span class="nt">-M</span> | <span class="nb">grep </span>php      <span class="c"># php_module</span>
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ status
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>Then two old errors came back, one per setting:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre></td><td class="rouge-code"><pre><span class="c"># PHP configuration option output_buffering must be disabled</span>
+<span class="nb">sudo sed</span> <span class="nt">-i</span> <span class="s1">'s/^output_buffering *=.*/output_buffering = 0/'</span> /etc/php/8.1/cli/php.ini /etc/php/8.1/apache2/php.ini
+
+<span class="c"># The PHP memory limit is below the recommended value of 512MB</span>
+<span class="nb">sudo sed</span> <span class="nt">-i</span> <span class="s1">'s/^memory_limit *=.*/memory_limit = 512M/'</span> /etc/php/8.1/apache2/php.ini
+
+<span class="nb">sudo </span>systemctl restart apache2
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<h2 id="nextcloud-25--26-the-extra-files-check">Nextcloud 25 → 26: the extra files check</h2>
+
+<p>From here on, almost every hop failed the same check:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre></td><td class="rouge-code"><pre>Check for expected files
+The following extra files have been found:
+
+    composer.lock
+    package-lock.json
+    composer.json
+    package.json
+    dist
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>The fix is the same as on 24 → 25, just with more files. Move them out of the way, run the update, and the new release puts its own copies back:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre></td><td class="rouge-code"><pre><span class="nb">cd</span> /var/www/html/nextcloud
+<span class="nb">mkdir</span> <span class="nt">-p</span> ~/nextcloud/25/extra
+<span class="nb">sudo mv </span>composer.json composer.lock package.json package-lock.json dist ~/nextcloud/25/extra/
+
+<span class="c"># ... run the update as usual ...</span>
+
+<span class="nb">ls</span> <span class="nt">-d</span> dist                                       <span class="c"># must exist again</span>
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ integrity:check-core    <span class="c"># no output means everything is fine</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>I repeated this on every hop up to 32, changing the version number in the path each time. From 30 → 31 onwards, <code class="language-plaintext highlighter-rouge">REUSE.toml</code> and <code class="language-plaintext highlighter-rouge">LICENSES</code> show up on the list too:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="nb">sudo mv </span>composer.json composer.lock package.json package-lock.json dist REUSE.toml LICENSES ~/nextcloud/30/extra/
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<h2 id="nextcloud-26--27-polls-and-the-disabled-apps">Nextcloud 26 → 27: Polls and the disabled apps</h2>
+
+<p>Besides the extra files, <code class="language-plaintext highlighter-rouge">occ upgrade</code> died halfway with:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="rouge-code"><pre>An unhandled exception has been thrown:
+Error: Undefined constant OCA\Polls\AppConstants::SESSION_KEY_CRON_JOB in /var/www/html/nextcloud/lib/private/AppFramework/Utility/SimpleContainer.php:116
+Stack trace:
+...
+#27 /var/www/html/nextcloud/lib/private/Repair.php(146): OC\AppFramework\Utility\SimpleContainer-&gt;get()
+#28 /var/www/html/nextcloud/lib/private/legacy/OC_App.php(898): OC\Repair-&gt;addStep()
+...
+#31 /var/www/html/nextcloud/lib/private/Updater.php(421): OC\Installer-&gt;updateAppstoreApp()
+...
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>My guess is it still had the old Polls class loaded while upgrading the app. Running <code class="language-plaintext highlighter-rouge">occ upgrade</code> a second time got past it, but that second run skipped upgrading the other app store apps, and five of them were left disabled:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>App</th>
+      <th>26</th>
+      <th>27</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>deck</td>
+      <td>enabled 1.9.7</td>
+      <td>disabled 1.9.7</td>
+    </tr>
+    <tr>
+      <td>files_accesscontrol</td>
+      <td>enabled 1.16.2</td>
+      <td>disabled 1.16.2</td>
+    </tr>
+    <tr>
+      <td>impersonate</td>
+      <td>enabled 1.13.1</td>
+      <td>disabled 1.13.1</td>
+    </tr>
+    <tr>
+      <td>richdocuments</td>
+      <td>enabled 8.0.12</td>
+      <td>disabled 8.0.12</td>
+    </tr>
+    <tr>
+      <td>spreed</td>
+      <td>enabled 16.0.11</td>
+      <td>disabled 16.0.11</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Updating and re-enabling them by hand fixed it:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre></td><td class="rouge-code"><pre><span class="nb">cd</span> /var/www/html/nextcloud
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ app:update <span class="nt">--all</span>
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ app:enable deck files_accesscontrol impersonate richdocuments spreed
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ app:list <span class="o">&gt;</span> ~/nextcloud/27/apps_list
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>Nothing on the overview page said five apps had been switched off. I only caught it because I diff <code class="language-plaintext highlighter-rouge">apps_list</code> after every hop.</p>
+
+<p>I also locked myself out for a while by typing the wrong admin password too many times:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre>Your remote address was identified as "192.168.122.1" and is brute-force throttled at the moment ...
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ security:bruteforce:reset 192.168.122.1
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<h2 id="nextcloud-27--28-and-28--29">Nextcloud 27 → 28 and 28 → 29</h2>
+
+<p>Extra files again, same fix. After 28 the overview page got a lot longer:</p>
+
+<p><img src="/blog/assets/img/nextcloud/warnings-nc28.png" alt="Security and setup warnings after upgrading to Nextcloud 28" /></p>
+
+<p>Most of these are good advice that can wait until the last version. Missing indices and mimetype migrations take two commands to clear, and I ran both after every hop from here on:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ db:add-missing-indices
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ maintenance:repair <span class="nt">--include-expensive</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>The log had a handful of errors. None needed fixing:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Error</th>
+      <th>Cause</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">spreed</code>: “There can only be one Talk backend”</td>
+      <td>Logged during <code class="language-plaintext highlighter-rouge">occ upgrade</code> while the old Talk was loaded on the new core. Shows up on almost every hop.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Call to undefined method OC\Server::getEventDispatcher()</code></td>
+      <td>Same thing: old Talk booting on the new core before it was updated.</td>
+    </tr>
+    <tr>
+      <td>“Right click” is not compatible</td>
+      <td><code class="language-plaintext highlighter-rouge">files_rightclick</code>, expected.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">files_videoplayer</code>, <code class="language-plaintext highlighter-rouge">accessibility</code></td>
+      <td>Apps removed in 25.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">InsufficientStorage</code></td>
+      <td>A 13.7 GB test upload to a disk with 12.9 GB free. Not upgrade related.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><img src="/blog/assets/img/nextcloud/log-reader-nc29.png" alt="Log reader with transient errors from the upgrade" /></p>
+
+<p>To be sure about Talk, I sent a test message and checked the log again, and everything was OK. From here on I also checked <code class="language-plaintext highlighter-rouge">df -h /</code> before each hop, because snapshots plus upgrades eat disk fast.</p>
+
+<p>28 → 29 went the same way: extra files, indices, repair, and log entries only from the upgrade itself.</p>
+
+<h2 id="nextcloud-29--30">Nextcloud 29 → 30</h2>
+
+<p>This hop left a wall of <code class="language-plaintext highlighter-rouge">jsresourceloader</code> errors in the log:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="rouge-code"><pre>Error  jsresourceloader  Could not find resource core/js/main.js to load        Nov 30, 2026, 10:40:28 PM
+Error  jsresourceloader  Could not find resource files_sharing/js/main.js to load
+Error  jsresourceloader  Could not find resource dashboard/js/main.js to load
+...
+Fatal  spreed            RuntimeException There can only be one Talk backend   Nov 30, 2026, 10:45:54 PM
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>I had moved the old <code class="language-plaintext highlighter-rouge">dist</code> away before the update, and the timestamps show the new one was only written at 22:41:49. Any page loaded in between asked for JS files that didn’t exist yet. All 11 files were in <code class="language-plaintext highlighter-rouge">dist/</code> afterwards and nothing new was logged once the upgrade finished, so I counted the hop as clean.</p>
+
+<h2 id="nextcloud-30--31-row-format">Nextcloud 30 → 31: row format</h2>
+
+<p><img src="/blog/assets/img/nextcloud/warnings-nc31.png" alt="Security and setup warnings after upgrading to Nextcloud 31" /></p>
+
+<p>Besides the usual indices and mimetypes, 31 complains that almost every table uses the wrong row format and should be <code class="language-plaintext highlighter-rouge">ROW_FORMAT=DYNAMIC</code>. One query generates the <code class="language-plaintext highlighter-rouge">ALTER TABLE</code> statements and pipes them back into MariaDB:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="rouge-code"><pre><span class="nb">cd</span> /var/www/html/nextcloud
+<span class="nv">DB</span><span class="o">=</span><span class="si">$(</span><span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ config:system:get dbname<span class="si">)</span>
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ maintenance:mode <span class="nt">--on</span>
+<span class="nb">sudo </span>mariadb <span class="nt">-N</span> <span class="nt">-e</span> <span class="s2">"SELECT CONCAT('ALTER TABLE ', table_name, ' ROW_FORMAT=DYNAMIC;') FROM information_schema.tables WHERE table_schema='</span><span class="nv">$DB</span><span class="s2">' AND engine='InnoDB' AND row_format&lt;&gt;'Dynamic';"</span> | <span class="nb">sudo </span>mariadb <span class="s2">"</span><span class="nv">$DB</span><span class="s2">"</span>
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ maintenance:mode <span class="nt">--off</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>The only new log entry was the Talk backend error from the upgrade itself.</p>
+
+<h2 id="nextcloud-31--32-the-web-updater-breaks">Nextcloud 31 → 32: the web updater breaks</h2>
+
+<p>This is where the web updater finally failed. It got stuck partway and left its state behind, so it wouldn’t continue. On the real server I’ll use the CLI updater from the start. To recover, clear that state and run the CLI updater:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="rouge-code"><pre><span class="nb">cd</span> /var/www/html/nextcloud
+<span class="nv">D</span><span class="o">=</span><span class="si">$(</span><span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ config:system:get datadirectory<span class="si">)</span>
+<span class="nb">echo</span> <span class="s2">"</span><span class="nv">$D</span><span class="s2">"</span>                                       <span class="c"># must print a path, never empty</span>
+<span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$D</span><span class="s2">"</span> <span class="o">]</span> <span class="o">&amp;&amp;</span> <span class="nb">sudo </span>sh <span class="nt">-c</span> <span class="s2">"rm -rf </span><span class="nv">$D</span><span class="s2">/updater-*/.step </span><span class="nv">$D</span><span class="s2">/updater-*/downloads"</span>
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php updater/updater.phar
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>Keep the <code class="language-plaintext highlighter-rouge">[ -n "$D" ]</code> guard. If the variable comes back empty, that <code class="language-plaintext highlighter-rouge">rm -rf</code> targets <code class="language-plaintext highlighter-rouge">/updater-*</code>.</p>
+
+<h2 id="ubuntu-2204--2404">Ubuntu 22.04 → 24.04</h2>
+
+<p>This brings PHP 8.1 → 8.3 and MariaDB 10.6 → 10.11. Nextcloud stays on 32.</p>
+
+<p>The VM only had 5.7 GB free, which isn’t enough for a release upgrade plus a snapshot, so I grew the disk from 35 to 45 GB first. This part is VM only:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre></td><td class="rouge-code"><pre><span class="c"># On the host</span>
+<span class="nb">sudo </span>virsh blockresize &lt;vm&gt; vda 45G
+
+<span class="c"># In the VM</span>
+<span class="nb">sudo </span>growpart /dev/vda 2
+<span class="nb">sudo </span>btrfs filesystem resize max /
+<span class="nb">df</span> <span class="nt">-h</span> /
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>Preparation is the same as the first OS upgrade, except the package list now catches every PHP package:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="rouge-code"><pre>dpkg <span class="nt">-l</span> | <span class="nb">awk</span> <span class="s1">'/^ii +(lib.*-)?php/{print $2}'</span> <span class="o">&gt;</span> ~/php81-packages.txt
+<span class="nb">cat</span> /etc/fstab <span class="o">&gt;</span> ~/fstab.before
+<span class="nb">ls</span> /etc/apt/sources.list.d/
+<span class="nb">cd</span> /var/www/html/nextcloud
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ maintenance:mode <span class="nt">--on</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>Then a snapshot, <code class="language-plaintext highlighter-rouge">apt full-upgrade</code>, reboot, <code class="language-plaintext highlighter-rouge">tmux</code>, <code class="language-plaintext highlighter-rouge">do-release-upgrade</code>. I kept the existing versions of modified config files again, and when the <em>Daemons using outdated libraries</em> dialog came up I left the default selection:</p>
+
+<p><img src="/blog/assets/img/nextcloud/daemons-restart.png" alt="Daemons using outdated libraries dialog during do-release-upgrade" /></p>
+
+<p><code class="language-plaintext highlighter-rouge">dbus</code>, <code class="language-plaintext highlighter-rouge">networkd-dispatcher</code> and <code class="language-plaintext highlighter-rouge">unattended-upgrades</code> are left unchecked on purpose, since restarting them mid-upgrade can drop the network or your session. A reboot follows anyway, so it makes no lasting difference.</p>
+
+<p>After the reboot:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="rouge-code"><pre>lsb_release <span class="nt">-d</span>                       <span class="c"># Ubuntu 24.04.x</span>
+diff ~/fstab.before /etc/fstab
+mariadb <span class="nt">--version</span>                    <span class="c"># 10.11</span>
+systemctl status mariadb <span class="nt">--no-pager</span> | <span class="nb">head</span> <span class="nt">-5</span>
+<span class="nb">sudo </span>mariadb-upgrade
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<h2 id="php-81--83">PHP 8.1 → 8.3</h2>
+
+<p>Same approach as before:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+</pre></td><td class="rouge-code"><pre><span class="nb">sed</span> <span class="s1">'s/php8\.1/php8.3/'</span> ~/php81-packages.txt | <span class="k">while </span><span class="nb">read</span> <span class="nt">-r</span> p<span class="p">;</span> <span class="k">do </span>apt-cache policy <span class="s2">"</span><span class="nv">$p</span><span class="s2">"</span> | <span class="nb">grep</span> <span class="nt">-q</span> <span class="s1">'Candidate: [^(]'</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="s2">"</span><span class="nv">$p</span><span class="s2">"</span> <span class="o">||</span> <span class="nb">echo</span> <span class="s2">"skipped: </span><span class="nv">$p</span><span class="s2">"</span> <span class="o">&gt;</span>&amp;2<span class="p">;</span> <span class="k">done</span> | xargs <span class="nb">sudo </span>apt <span class="nb">install</span> <span class="nt">-y</span>
+<span class="nb">sudo </span>apt <span class="nb">install</span> <span class="nt">-y</span> libapache2-mod-php8.3
+
+<span class="nb">sudo </span>a2dismod php8.1
+<span class="nb">sudo </span>a2enmod php8.3
+<span class="nb">sudo sed</span> <span class="nt">-i</span> <span class="s1">'s/^output_buffering *=.*/output_buffering = 0/; s/^memory_limit *=.*/memory_limit = 512M/'</span> /etc/php/8.3/apache2/php.ini
+<span class="nb">sudo </span>systemctl restart apache2
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>This time <code class="language-plaintext highlighter-rouge">occ</code> failed with <code class="language-plaintext highlighter-rouge">could not find driver</code>. Some PHP 8.3 modules were missing, <code class="language-plaintext highlighter-rouge">php8.3-mysql</code> among them:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="nb">sudo </span>apt update
+<span class="nb">sudo </span>apt <span class="nb">install</span> <span class="nt">-y</span> php8.3-<span class="o">{</span>bcmath,curl,gd,gmp,intl,mbstring,mysql,xml,zip<span class="o">}</span>
+<span class="nb">sudo </span>systemctl restart apache2
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>Verification:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre></td><td class="rouge-code"><pre>php <span class="nt">-v</span> | <span class="nb">head</span> <span class="nt">-1</span>                     <span class="c"># 8.3.6</span>
+php <span class="nt">-m</span> | <span class="nb">grep</span> <span class="nt">-i</span> pdo_mysql
+apache2ctl <span class="nt">-M</span> | <span class="nb">grep </span>php             <span class="c"># php_module</span>
+<span class="nb">grep</span> <span class="nt">-nE</span> <span class="s1">'^(output_buffering|memory_limit)'</span> /etc/php/8.3/apache2/php.ini
+dpkg <span class="nt">-l</span> php8.3-common                <span class="c"># check the installed patch level</span>
+<span class="nb">cd</span> /var/www/html/nextcloud
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ status
+<span class="nb">sudo</span> <span class="nt">-u</span> www-data php occ maintenance:mode <span class="nt">--off</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<h2 id="nextcloud-32--35">Nextcloud 32 → 35</h2>
+
+<p>With a current OS and PHP the last three hops were uneventful. 32 → 33 and 33 → 34 went through without a single issue, and 34 → 35 landed on the latest release:</p>
+
+<p><img src="/blog/assets/img/nextcloud/version-nc35.png" alt="Nextcloud Hub 26 Summer, version 35.0.3, up to date" /></p>
+
+<p><img src="/blog/assets/img/nextcloud/warnings-nc35.png" alt="Security and setup warnings on Nextcloud 35" /></p>
+
+<h2 id="whats-left">What’s left</h2>
+
+<p>The remaining warnings are server settings: HTTPS and HSTS, a Talk high-performance backend, memcache, the OPcache interned strings buffer and a maintenance window. I’ll compare those against the real server’s config before changing anything there.</p>
+
+<p>PHP is next. 8.3 is deprecated as of Nextcloud 35 and Nextcloud 37 may require 8.4, so another OS upgrade is coming.</p>
+
+<h2 id="takeaways">Takeaways</h2>
+
+<ul>
+  <li>Snapshot before every hop. With BTRFS it takes seconds and turns a failed upgrade into a rollback.</li>
+  <li>Use <code class="language-plaintext highlighter-rouge">updater.phar</code> and <code class="language-plaintext highlighter-rouge">occ upgrade</code> instead of the browser. The web updater was the only thing that actually broke.</li>
+  <li>Diff the app list after every hop. The five disabled apps on 27 didn’t show up anywhere else.</li>
+  <li>Check timestamps before chasing log errors. Most of the ones I saw were logged during the upgrade itself.</li>
+  <li>Re-check <code class="language-plaintext highlighter-rouge">php.ini</code> after every PHP version change, because <code class="language-plaintext highlighter-rouge">output_buffering</code> and <code class="language-plaintext highlighter-rouge">memory_limit</code> don’t carry over.</li>
+</ul>]]></content><author><name>Roko191</name></author><category term="nextcloud" /><category term="ubuntu" /><category term="php" /><category term="mariadb" /><category term="btrfs" /><category term="sysadmin" /><summary type="html"><![CDATA[Step-by-step log of upgrading Nextcloud 21.0.9 to 35.0.3 on Ubuntu with MariaDB and Apache: BTRFS snapshots per hop, the extra files check, broken apps, the web updater failing, PHP 7.4 to 8.1 to 8.3, and Ubuntu 20.04 to 22.04 to 24.04.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://roko191.github.io//blog/assets/img/nextcloud/version-nc35.png" /><media:content medium="image" url="https://roko191.github.io//blog/assets/img/nextcloud/version-nc35.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Using Kvaser Memorator log files</title><link href="https://roko191.github.io//blog/2026/05/20/using-kvaser-memorator-log-files/" rel="alternate" type="text/html" title="Using Kvaser Memorator log files" /><published>2026-05-20T00:00:00+00:00</published><updated>2026-05-20T00:00:00+00:00</updated><id>https://roko191.github.io//blog/2026/05/20/using-kvaser-memorator-log-files</id><content type="html" xml:base="https://roko191.github.io//blog/2026/05/20/using-kvaser-memorator-log-files/"><![CDATA[<p>We use Kvaser Memorator devices on our Formula Student car and needed a way to extract logged data and use it in our custom telemetry application. When thinking through the implementation, two core questions came up:</p>
 
 <ul>
   <li>How can data be extracted from the SD card?</li>
