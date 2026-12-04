@@ -90,11 +90,13 @@
   <h1 class="page-title">Portfolio</h1>
   <div class="page-content">
     <h1 id="about-me">About me</h1>
-<p>Hello! My name is Roko, and I am currently a second-year student pursuing Computer Science, with a particular interest in the low-level of systems, from hardware design through to operating systems.</p>
+<p>Hello! My name is Roko, and I’m a second-year Computer Science student. I’m particularly interested in the low level of computer systems, from hardware design to operating systems.</p>
 
-<p>Recently, I have become more interested in security and exploitation techniques, having contributed to the OpenOrbis project by helping with the creation of tools for the PlayStation 4 and also contributing to the Formula Student software at my university.</p>
+<p>More recently I’ve become interested in security and exploitation techniques, and I’ve helped build tools for the PlayStation 4 in the OpenOrbis project. At my university I also work on the Formula Student team’s software.</p>
 
-<p>I have also recently started exploring AI, mainly through hands-on experimentation — most notably integrating an LLM into a real-time traffic dashboard during a hackathon.</p>
+<p>I’m interested in DevOps because I love setting up hardware and software. The project I’m most proud of is the booking panel I built for my mom’s nail salon, together with its deployment. The panel keeps track of clients, the price list and bookings, and sends SMS reminders and emails through Infobip. I set up the VPS it runs on myself: seven Docker containers (nginx, the BFF, the API, MongoDB, certificate renewal, daily backups and encrypted off-site copies to Backblaze B2). The app containers run read-only on private networks, only three ports are open to the internet, and GitHub Actions deploys every merge, checks the new version’s health and rolls back on its own if it isn’t healthy. I also planned the upgrade of my Formula Student team’s Nextcloud across 14 major versions. I wrote about <a href="/blog/2026/12/04/a-booking-panel-for-beauty-salons/">the panel</a> and <a href="/blog/2026/12/04/deploying-the-salon-panel/">how it’s deployed</a> on this blog.</p>
+
+<p>I’ve also started experimenting with AI. At a hackathon I connected an LLM to a real-time traffic dashboard.</p>
 
 <h1 id="projects">Projects</h1>
 
@@ -103,7 +105,21 @@
 Student racecar. Created a Python WebSocket server to collect real-time data from the CAN bus and an Electron frontend to
 visualize the collected data. Added support for Kvaser SDK on Linux and KME file format parsing.</p>
 
-<p>Blog post to writeup about working with KvaserSDK and handling large data <a href="https://roko191.github.io/blog/2026/05/20/using-kvaser-memorator-log-files/">here</a></p>
+<p>I wrote a <a href="https://roko191.github.io/blog/2026/05/20/using-kvaser-memorator-log-files/">blog post</a> about working with the Kvaser SDK and handling large log files.</p>
+
+<h3 id="nextcloud-upgrade">Nextcloud Upgrade</h3>
+<p>Planned and rehearsed the upgrade of the team’s self-hosted Nextcloud, which was stuck on version 21.0.9 with
+PHP 7.4 and Ubuntu 20.04. On a VM copy of the stack I went through all 14 major versions up to 35.0.3, with two Ubuntu release
+upgrades (20.04 → 22.04 → 24.04) and PHP 7.4 → 8.1 → 8.3 along the way. Every hop started from a BTRFS snapshot and was checked by
+diffing the app and user lists, running the integrity check and reading the log. Problems fixed on the way included the updater’s
+extra files check, apps left disabled after a failed app upgrade, a stuck web updater and a MariaDB row format migration.</p>
+
+<p>The <a href="/blog/2026/12/03/upgrading-nextcloud-21-to-35/">blog post</a> goes through every step and fix.</p>
+
+<h2 id="fesb--student-teaching-assistant">FESB – Student Teaching Assistant</h2>
+<p>Part-time teaching assistant on Algorithms and Data Structures (Algoritmi i strukture podataka) since November 2026. Students
+hand in their C assignments as GitHub repositories, and I grade them on whether the code works, whether memory is freed and
+files are closed, and whether linked lists and sorting are done with pointers. Each student then gets feedback on what to fix.</p>
 
 <h2 id="openorbis--ps4-toolchain">OpenOrbis – PS4 Toolchain</h2>
 <p>Working on an open source PS4 homebrew development toolchain for systems level
@@ -112,31 +128,46 @@ various firmware versions, and produces stub libraries and C/C++ header files.</
 
 <p><a href="/blog/assets/img/portfolio/STUBTOOL_SHOWCASE.png" class="glightbox"><img src="/blog/assets/img/portfolio/STUBTOOL_SHOWCASE.png" style="max-width:100%; height:auto;" /></a></p>
 
-<h2 id="admin-panel--appointment-management-system">Admin Panel – Appointment Management System</h2>
-<p>Creating a complete web admin panel for handling client
-bookings and administrative processes. Built on Node.js, Express, and MongoDB, and employing EJS for server-side rendering.
-Basic functionality is in place, consisting of a scheduling system for booking clients and managing appointments, automatic text
-notifications through the Infobip API, and administration management through a system built with JWT authentication and custom
-login and email verification; email sending is done via NodeMailer. Additional future functionality includes the management of gift
-vouchers, further administrative functionalities, and an IoT API connection. It has been designed to be run locally using a
-Raspberry Pi and using Docker Compose to deploy three Docker containers including MongoDB, the web app, and an Nginx
-reverse proxy with mkcert-generated certificates for encrypted local traffic.</p>
+<h2 id="ns95adminpanel--salon-booking-system">NS95AdminPanel – Salon Booking System</h2>
+<p>Booking and client management panel for Nails Studio 95, a nail salon in Croatia, in daily use in production since November 2026.
+It covers the calendar, client pages with visit and spending history, a price list that keeps its price history and works out base
+prices the way Croatian rules require, gift cards with QR codes, statistics and an activity log. Clients get an SMS reminder through
+the Infobip API with a link to confirm or decline, and a new message if their appointment is moved or cancelled. Staff are invited
+by email, and an Android app built with Capacitor locks itself behind a PIN or fingerprint.</p>
 
-<p>Here is few images:</p>
+<p>It is an npm workspaces monorepo with two Node processes. A stateless Express and Mongoose JSON API owns MongoDB and runs the
+reminder jobs with Agenda. A small Express BFF serves the React and TypeScript frontend (Vite, TanStack Query, Tailwind) and keeps
+the session in HttpOnly cookies, so the token never reaches JavaScript. The Android app talks to the same BFF with a bearer token.</p>
+
+<h3 id="deployment">Deployment</h3>
+<p>Seven Docker Compose containers on one Ubuntu 24.04 VPS (nginx, the BFF, the API, MongoDB, certificate renewal, daily backups and
+an off-site upload), split across two private networks so nginx can’t reach the API or the database. nginx serves a Let’s Encrypt
+wildcard certificate issued over Cloudflare DNS. GitHub Actions runs the tests on every pull request and deploys on merge to <code class="language-plaintext highlighter-rouge">main</code>
+over an SSH key that can only run the deploy script. The script health-checks the new version and rolls back on its own if it
+doesn’t come up. A version tag builds and publishes the signed Android APK, and the database is dumped daily with encrypted copies sent to
+Backblaze B2.</p>
+
+<p>Blog posts about <a href="/blog/2026/12/04/a-booking-panel-for-beauty-salons/">what the panel does</a> and
+<a href="/blog/2026/12/04/deploying-the-salon-panel/">how it runs in production</a>.</p>
 
 <div class="gallery">
-  <a href="/blog/assets/img/portfolio/NS95_3.png" class="glightbox">
-    <img src="/blog/assets/img/portfolio/NS95_3.png" />
+  <a href="/blog/assets/img/salon-panel/home.webp" class="glightbox">
+    <img src="/blog/assets/img/salon-panel/home.webp" alt="Home screen with today's appointments and earnings" />
   </a>
-  <a href="/blog/assets/img/portfolio/NS95_2.png" class="glightbox">
-    <img src="/blog/assets/img/portfolio/NS95_2.png" />
+  <a href="/blog/assets/img/salon-panel/calendar.webp" class="glightbox">
+    <img src="/blog/assets/img/salon-panel/calendar.webp" alt="Day view of the booking calendar" />
+  </a>
+  <a href="/blog/assets/img/salon-panel/client.webp" class="glightbox">
+    <img src="/blog/assets/img/salon-panel/client.webp" alt="A client's page with visits, spending and upcoming appointments" />
+  </a>
+  <a href="/blog/assets/img/salon-panel/price-list.webp" class="glightbox">
+    <img src="/blog/assets/img/salon-panel/price-list.webp" alt="Price list with durations, tags and base prices" />
   </a>
 </div>
 
 <h2 id="wordlehr">WordleHR</h2>
-<p>Creating a word guessing game in the Croatian language using TypeScript on the frontend with Vite and
-Tailwind CSS. The application was designed using clean architecture and is easily configurable by separating game rules from
-parsing of the game words using Hunspell.</p>
+<p>A word guessing game in Croatian, written in TypeScript with Vite and Tailwind CSS. It follows clean architecture: the game rules
+are kept separate from parsing the word list out of a Hunspell dictionary, so each can be configured on its own.</p>
 <div class="gallery">
   <a href="/blog/assets/img/portfolio/WORDLE_1.png" class="glightbox">
     <img src="/blog/assets/img/portfolio/WORDLE_1.png" />
@@ -148,19 +179,17 @@ parsing of the game words using Hunspell.</p>
 </div>
 
 <h3 id="hunspell-parser">Hunspell Parser</h3>
-<p>Python CLI tool for parsing Hunspell dictionary files and exporting word lists as JSON. Language-agnostic – works
-with any Hunspell-compatible dictionary.<br /><br />
+<p>Python CLI tool that parses Hunspell dictionary files and exports the word lists as JSON. It works with any Hunspell-compatible
+dictionary, in any language.<br /><br />
 <a href="https://github.com/Roko191/dic-parser" target="_blank">GitHub</a></p>
 
 <h2 id="split--prometni-agent---sheepai_-hackathon">Split // PROMETNI AGENT - SheepAI_ Hackathon</h2>
-<p>As part of a team, built a real-time urban mobility
-dashboard integrating live traffic data from Promet Split, NextBike bike-sharing API, and Overpass API into a unified map view.
-Users could report traffic incidents, with location validation via Overpass API to reject reports placed on water, forests, beaches,
-and similar invalid areas. Connected Llama 3.1 70B Instruct via NVIDIA NIM API using the OpenAI SDK as a conversational assistant
-for traffic insights Frontend built with Vite/Vanilla JS connected to Supabase, Python backend handling API aggregation and LLM
-integration. Personally responsible for LLM integration and system prompt engineering and connecting and dataprocessing from
-Promet Split webscoket server. Developed as a proof of concept with potential for further development into a more
-comprehensive urban mobility platform.</p>
+<p>As part of a team, built a real-time urban mobility dashboard that puts live traffic data from Promet Split, the NextBike
+bike-sharing API and the Overpass API on one map. Users could report traffic incidents, and the Overpass API was used to reject
+reports placed on water, in forests, on beaches and in similar places. Llama 3.1 70B Instruct, called through the NVIDIA NIM API
+with the OpenAI SDK, answered questions about traffic as a chat assistant. The frontend was Vite and vanilla JS connected to
+Supabase, with a Python backend that aggregated the APIs and handled the LLM. I was responsible for the LLM integration and the
+system prompt, and for connecting to and processing data from Promet Split’s WebSocket server. We built it as a proof of concept.</p>
 
 <div class="gallery">
   <a href="/blog/assets/img/portfolio/SHEEP_AI.jpg" class="glightbox">
