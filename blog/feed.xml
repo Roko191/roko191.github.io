@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://roko191.github.io//blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://roko191.github.io//blog/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-04T10:14:32+00:00</updated><id>https://roko191.github.io//blog/feed.xml</id><title type="html">ROKO191.GITHUB.IO/BLOG</title><subtitle>Personal blog by Roko191</subtitle><author><name>Roko191</name></author><entry><title type="html">A booking panel for beauty salons, built inside a working one</title><link href="https://roko191.github.io//blog/2026/12/04/a-booking-panel-for-beauty-salons/" rel="alternate" type="text/html" title="A booking panel for beauty salons, built inside a working one" /><published>2026-12-04T00:00:00+00:00</published><updated>2026-12-04T00:00:00+00:00</updated><id>https://roko191.github.io//blog/2026/12/04/a-booking-panel-for-beauty-salons</id><content type="html" xml:base="https://roko191.github.io//blog/2026/12/04/a-booking-panel-for-beauty-salons/"><![CDATA[<p>For the past two years I’ve been building the booking system for a nail studio in Croatia, Nails Studio 95. It started as a calendar and grew as problems came up in the salon: clients forgetting their appointments, gift cards that needed tracking, and prices that have to be shown the way Croatian law asks.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://roko191.github.io//blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://roko191.github.io//blog/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-04T11:10:49+00:00</updated><id>https://roko191.github.io//blog/feed.xml</id><title type="html">ROKO191.GITHUB.IO/BLOG</title><subtitle>Personal blog by Roko191</subtitle><author><name>Roko191</name></author><entry><title type="html">A booking panel for beauty salons, built inside a working one</title><link href="https://roko191.github.io//blog/2026/12/04/a-booking-panel-for-beauty-salons/" rel="alternate" type="text/html" title="A booking panel for beauty salons, built inside a working one" /><published>2026-12-04T00:00:00+00:00</published><updated>2026-12-04T00:00:00+00:00</updated><id>https://roko191.github.io//blog/2026/12/04/a-booking-panel-for-beauty-salons</id><content type="html" xml:base="https://roko191.github.io//blog/2026/12/04/a-booking-panel-for-beauty-salons/"><![CDATA[<p>For the past two years I’ve been building the booking system for a nail studio in Croatia, Nails Studio 95. It started as a calendar and grew as problems came up in the salon: clients forgetting their appointments, gift cards that needed tracking, and prices that have to be shown the way Croatian law asks.</p>
 
 <p>The salon uses it every day, and now I want to offer it to other salons. Each salon gets its own copy with its own name, logo, colors, web address and phone app, set up and adjusted to how it works. The screenshots below come from a demo with made-up clients.</p>
 
@@ -102,7 +102,421 @@
   <li>It isn’t a marketplace: you pay no commission on clients, and your clients never see other salons.</li>
 </ul>
 
-<p>If you run a salon and want to see it working, send me a message on <a href="https://www.linkedin.com/in/roko-vukovic-61660a40a">LinkedIn</a>.</p>]]></content><author><name>Roko191</name></author><category term="salon" /><category term="booking" /><category term="sms" /><category term="product" /><summary type="html"><![CDATA[A booking and client management panel for beauty and nail salons: calendar, automatic SMS reminders with confirm and decline links, client history, gift cards with QR codes, base prices, statistics and an Android app with PIN lock. Set up and tailored for each salon.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://roko191.github.io//blog/assets/img/salon-panel/calendar.webp" /><media:content medium="image" url="https://roko191.github.io//blog/assets/img/salon-panel/calendar.webp" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Upgrading Nextcloud from 21 to 35 (and Ubuntu 20.04 to 24.04)</title><link href="https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35/" rel="alternate" type="text/html" title="Upgrading Nextcloud from 21 to 35 (and Ubuntu 20.04 to 24.04)" /><published>2026-12-03T00:00:00+00:00</published><updated>2026-12-03T00:00:00+00:00</updated><id>https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35</id><content type="html" xml:base="https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35/"><![CDATA[<p>The Formula Student team I’m part of runs a self-hosted Nextcloud for files, Deck boards, calendars and Talk. It was stuck on Nextcloud 21.0.9 running on PHP 7.4 and Ubuntu 20.04.6 LTS, all three long out of support.</p>
+<p>If you run a salon and want to see it working, send me a message on <a href="https://www.linkedin.com/in/roko-vukovic-61660a40a">LinkedIn</a>.</p>]]></content><author><name>Roko191</name></author><category term="salon" /><category term="booking" /><category term="sms" /><category term="product" /><summary type="html"><![CDATA[A booking and client management panel for beauty and nail salons: calendar, automatic SMS reminders with confirm and decline links, client history, gift cards with QR codes, base prices, statistics and an Android app with PIN lock. Set up and tailored for each salon.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://roko191.github.io//blog/assets/img/salon-panel/calendar.webp" /><media:content medium="image" url="https://roko191.github.io//blog/assets/img/salon-panel/calendar.webp" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Running a booking panel in production on one VPS</title><link href="https://roko191.github.io//blog/2026/12/04/deploying-the-salon-panel/" rel="alternate" type="text/html" title="Running a booking panel in production on one VPS" /><published>2026-12-04T00:00:00+00:00</published><updated>2026-12-04T00:00:00+00:00</updated><id>https://roko191.github.io//blog/2026/12/04/deploying-the-salon-panel</id><content type="html" xml:base="https://roko191.github.io//blog/2026/12/04/deploying-the-salon-panel/"><![CDATA[<p>In the <a href="/blog/2026/12/04/a-booking-panel-for-beauty-salons/">previous post</a> I wrote about what the salon booking panel does. This one is about how it runs. It has been in production since the end of November 2026: a web app, an Android app and SMS reminders, all on one VPS. I’m the only one looking after it, so I wanted four things from the setup:</p>
+
+<ol>
+  <li>Merging a pull request into <code class="language-plaintext highlighter-rouge">main</code> is the whole release.</li>
+  <li>A release that doesn’t come up healthy puts the previous version back by itself.</li>
+  <li>The server installs its own security updates.</li>
+  <li>The data survives losing the server.</li>
+</ol>
+
+<p>Where it ended up:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Part</th>
+      <th>Setup</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Server</td>
+      <td>VPS with 4 vCPU and 8 GB RAM, Ubuntu 24.04</td>
+    </tr>
+    <tr>
+      <td>Containers</td>
+      <td>7, run with Docker 29 and Compose</td>
+    </tr>
+    <tr>
+      <td>TLS</td>
+      <td>Let’s Encrypt wildcard certificate, issued over Cloudflare DNS</td>
+    </tr>
+    <tr>
+      <td>CI/CD</td>
+      <td>GitHub Actions: tests on every PR, deploy on merge, Android release on a tag</td>
+    </tr>
+    <tr>
+      <td>SMS and email</td>
+      <td>Infobip</td>
+    </tr>
+    <tr>
+      <td>Backups</td>
+      <td>one dump a day, 14 days on the server, encrypted copies in Backblaze B2</td>
+    </tr>
+    <tr>
+      <td>Open ports</td>
+      <td>SSH, the panel’s port, and 443 for the links in SMS reminders</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="the-containers">The containers</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+</pre></td><td class="rouge-code"><pre>                    internet
+                       |
+         +-------------+-------------+
+         |                           |
+   &lt;secret port&gt;                    443
+     the panel               links in SMS reminders
+         |                           |
+         +-------------+-------------+
+                       |
+ edge network       [nginx]      [certs]     [offsite]
+ ......................|..........................
+                     [BFF]
+ ......................|..........................
+ back network        [API] ----&gt; Infobip (SMS, email)
+                       |
+                    [Mongo] &lt;---- [backup]
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>Only nginx publishes ports, so it’s the only container the internet can reach. The rest talk over two private Docker networks. <code class="language-plaintext highlighter-rouge">edge</code> holds nginx, the BFF and the two helper containers that reach outside services (certificates and off-site backups). <code class="language-plaintext highlighter-rouge">back</code> holds the BFF, the API and MongoDB. From nginx, the BFF is the only thing within reach.</p>
+
+<p>The BFF (backend for frontend) serves the React app and keeps the login in httpOnly cookies, which JavaScript in the page can’t read. The API holds the business logic and runs the reminder jobs.</p>
+
+<p>The app containers share one block of settings in <code class="language-plaintext highlighter-rouge">compose.yaml</code>:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="rouge-code"><pre><span class="na">x-restart</span><span class="pi">:</span> <span class="nl">&amp;restart</span>
+  <span class="na">restart</span><span class="pi">:</span> <span class="s">unless-stopped</span>
+  <span class="na">logging</span><span class="pi">:</span> <span class="pi">{</span> <span class="nv">driver</span><span class="pi">:</span> <span class="nv">local</span> <span class="pi">}</span> <span class="c1"># rotates; the default json-file grows forever</span>
+
+<span class="na">x-app</span><span class="pi">:</span> <span class="nl">&amp;app</span>
+  <span class="na">&lt;&lt;</span><span class="pi">:</span> <span class="nv">*restart</span>
+  <span class="na">read_only</span><span class="pi">:</span> <span class="kc">true</span>
+  <span class="na">cap_drop</span><span class="pi">:</span> <span class="pi">[</span><span class="nv">ALL</span><span class="pi">]</span>
+  <span class="na">security_opt</span><span class="pi">:</span> <span class="pi">[</span><span class="s2">"</span><span class="s">no-new-privileges:true"</span><span class="pi">]</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>The root filesystem is read-only, every Linux capability is dropped, and a process can’t gain privileges through setuid binaries. The only writable paths are the volumes each service needs: the log folder for both, plus the settings file for the BFF.</p>
+
+<h3 id="the-images">The images</h3>
+
+<p>Both custom images come from one Dockerfile with two targets, <code class="language-plaintext highlighter-rouge">api</code> and <code class="language-plaintext highlighter-rouge">bff</code>. The final stage is plain Alpine with only the <code class="language-plaintext highlighter-rouge">node</code> binary copied in from the official Node image, so there’s no npm, yarn or corepack in production:</p>
+
+<div class="language-dockerfile highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td><td class="rouge-code"><pre><span class="k">FROM</span><span class="w"> </span><span class="s">${ALPINE_IMAGE}</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">runtime</span>
+<span class="k">RUN </span>apk add <span class="nt">--no-cache</span> libstdc++ <span class="o">&amp;&amp;</span> adduser <span class="nt">-D</span> <span class="nt">-u</span> 1000 node
+<span class="k">COPY</span><span class="s"> --from=node /usr/local/bin/node /usr/local/bin/node</span>
+<span class="k">WORKDIR</span><span class="s"> /app</span>
+<span class="k">ENV</span><span class="s"> NODE_ENV=production</span>
+<span class="k">USER</span><span class="s"> node</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>The BFF is bundled with rolldown into a single file with Express and everything else inlined, so its image has no <code class="language-plaintext highlighter-rouge">node_modules</code> at all. The API gets its production dependencies only, with TypeScript definitions, source maps and Markdown files deleted after <code class="language-plaintext highlighter-rouge">npm ci</code>. The two images are 229 MB and 203 MB and share their base layer on the server. The largest image by far is <code class="language-plaintext highlighter-rouge">mongo:9.0</code> at 1.5 GB, and the backup container reuses it for <code class="language-plaintext highlighter-rouge">mongodump</code> instead of pulling anything new.</p>
+
+<h2 id="nginx-and-tls">nginx and TLS</h2>
+
+<p>The panel answers on a high port instead of 443. That doesn’t replace authentication, but it keeps the panel out of the constant scanning that hits the standard ports. Anything that arrives without the right host name, such as a scan by IP address, is refused during the TLS handshake, before nginx shows any certificate:</p>
+
+<div class="language-nginx highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre></td><td class="rouge-code"><pre><span class="k">server</span> <span class="p">{</span>
+    <span class="kn">listen</span> <span class="mi">8443</span> <span class="s">ssl</span> <span class="s">default_server</span><span class="p">;</span>
+    <span class="kn">ssl_reject_handshake</span> <span class="no">on</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>Asking for <code class="language-plaintext highlighter-rouge">https://&lt;server ip&gt;:&lt;port&gt;/</code> gets the connection closed.</p>
+
+<p>The certificate is a wildcard for the whole domain, issued by <a href="https://go-acme.github.io/lego/">lego</a> through the DNS-01 challenge with a Cloudflare token that can only edit DNS in that one zone. With DNS-01, port 80 never has to open for an HTTP challenge, and the admin host name stays out of the public Certificate Transparency logs because the certificate only names <code class="language-plaintext highlighter-rouge">*.&lt;domain&gt;</code>. The <code class="language-plaintext highlighter-rouge">certs</code> container runs <code class="language-plaintext highlighter-rouge">lego run</code> every 12 hours (it only renews when the certificate is due), and nginx reloads every 6 hours to pick up a new one.</p>
+
+<p>A few smaller things in the nginx config:</p>
+
+<ul>
+  <li>
+    <p>nginx looks up the BFF through Docker’s DNS on every request, cached for 10 seconds. A deploy recreates the BFF container, possibly at a new address, and without this nginx would keep sending requests to the old one.</p>
+
+    <div class="language-nginx highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+</pre></td><td class="rouge-code"><pre><span class="k">resolver</span> <span class="mf">127.0</span><span class="s">.0.11</span> <span class="s">valid=10s</span> <span class="s">ipv6=off</span><span class="p">;</span>
+<span class="k">set</span> <span class="nv">$bff</span> <span class="s">http://bff:3003</span><span class="p">;</span>
+</pre></td></tr></tbody></table></code></pre></div>    </div>
+  </li>
+  <li>It overwrites <code class="language-plaintext highlighter-rouge">X-Forwarded-For</code> with the real client address instead of appending to it. The BFF allows ten wrong passwords per address, and a visitor must not be able to send a header that makes each attempt look like a new address.</li>
+  <li>The domain has no AAAA record. Docker here has no IPv6, so all IPv6 visitors would reach nginx from one internal address and share one login limit.</li>
+  <li>Every response carries <code class="language-plaintext highlighter-rouge">X-Robots-Tag: noindex</code>, and <code class="language-plaintext highlighter-rouge">robots.txt</code> disallows everything.</li>
+</ul>
+
+<p>The SMS reminders contain a link the client taps to confirm or decline. Those links go to a second host name on port 443, so the panel’s address never ends up on a client’s phone. That host has a listener of its own that serves exactly one URL pattern (an 11-character token) and returns 404 for everything else, with a tighter rate limit (2 requests per second) and a 1 KB body limit.</p>
+
+<h2 id="the-server">The server</h2>
+
+<p>I had planned on OVH, but the VPS I wanted was out of stock, so the server is a Contabo VPS in Germany. The setup, in order:</p>
+
+<ol>
+  <li>
+    <p>A user <code class="language-plaintext highlighter-rouge">ns95</code> with key-only login, passwordless sudo and the <code class="language-plaintext highlighter-rouge">docker</code> group. Root login and password login are off, in a file of my own under <code class="language-plaintext highlighter-rouge">sshd_config.d</code>:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+</pre></td><td class="rouge-code"><pre># NS95 hardening: log in with a key, as ns95. Named 10- so it is read before
+# the provider's 50-cloud-init.conf - sshd keeps the first value it sees.
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+</pre></td></tr></tbody></table></code></pre></div>    </div>
+
+    <p>I checked it from outside: root with the same key and <code class="language-plaintext highlighter-rouge">ns95</code> with a password both get <code class="language-plaintext highlighter-rouge">Permission denied (publickey)</code>.</p>
+  </li>
+  <li>
+    <p>After the first reboot, cloud-init showed up as a failed service. The provider’s config gives it a <code class="language-plaintext highlighter-rouge">bootcmd</code> that runs on every boot:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre>sed 's/#PermitRootLogin .*/PermitRootLogin yes/' -i /etc/ssh/sshd_config
+grep PermitRootLogin /etc/ssh/sshd_config || echo PermitRootLogin yes &gt;&gt; /etc/ssh/sshd_config
+pkill -HUP sshd
+</pre></td></tr></tbody></table></code></pre></div>    </div>
+
+    <p>It only counted as failed because of the last line: on Ubuntu 24.04 sshd is socket-activated and wasn’t running yet, so <code class="language-plaintext highlighter-rouge">pkill</code> found nothing to signal. Root login stayed off anyway, because my drop-in file is read before the main <code class="language-plaintext highlighter-rouge">sshd_config</code>. I didn’t want that to depend on file order, so I disabled cloud-init (<code class="language-plaintext highlighter-rouge">touch /etc/cloud/cloud-init.disabled</code>), set the line in <code class="language-plaintext highlighter-rouge">sshd_config</code> back to <code class="language-plaintext highlighter-rouge">no</code>, and rebooted again. cloud-init didn’t run, the line stayed <code class="language-plaintext highlighter-rouge">no</code>, and root was still refused.</p>
+  </li>
+  <li>
+    <p>ufw denies all incoming traffic except SSH. Docker writes its own iptables rules for published ports and bypasses ufw, so the firewall doesn’t decide which containers are reachable. The <code class="language-plaintext highlighter-rouge">ports:</code> lines in <code class="language-plaintext highlighter-rouge">compose.yaml</code> do, and only nginx has any.</p>
+  </li>
+  <li>
+    <p>Docker from Docker’s own apt repository, after checking that the signing key’s fingerprint matched the one Docker publishes.</p>
+  </li>
+  <li>
+    <p>Unattended upgrades for both Ubuntu’s and Docker’s repositories, with a reboot when an update needs one:</p>
+
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+</pre></td><td class="rouge-code"><pre>Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-Time "04:00";
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+Unattended-Upgrade::Allowed-Origins {
+    "Docker:${distro_codename}";
+};
+</pre></td></tr></tbody></table></code></pre></div>    </div>
+
+    <p>Updates run at 03:30 and reboots happen at 04:00, while the salon is closed. When the Docker engine updates it restarts the containers, and <code class="language-plaintext highlighter-rouge">restart: unless-stopped</code> brings them back.</p>
+  </li>
+  <li>
+    <p>The server clones the repository with a GitHub deploy key marked read-only. A test push from the server was refused with <code class="language-plaintext highlighter-rouge">The key you are authenticating with has been marked as read only</code>.</p>
+  </li>
+</ol>
+
+<p>A port scan from my laptop after the stack was up:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+</pre></td><td class="rouge-code"><pre>22     OPEN
+&lt;port&gt; OPEN
+80     closed (dropped)
+443    closed (dropped)
+3001   closed (dropped)
+3003   closed (dropped)
+8081   closed (dropped)
+27017  closed (dropped)
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>443 has been open since 3 December, for the SMS links.</p>
+
+<h2 id="ci-and-deploys">CI and deploys</h2>
+
+<p>Work happens on feature branches off <code class="language-plaintext highlighter-rouge">dev</code>. A release is a pull request from <code class="language-plaintext highlighter-rouge">dev</code> into <code class="language-plaintext highlighter-rouge">main</code>. Every PR into either branch runs the CI workflow: <code class="language-plaintext highlighter-rouge">npm ci</code>, 233 tests and the TypeScript typecheck. The API tests start a throwaway MongoDB 9.0 with mongodb-memory-server, and the BFF tests start the real BFF against a stand-in API, so the login rate limit, the cookie refresh and the confirm page are tested over real HTTP.</p>
+
+<p>Merging into <code class="language-plaintext highlighter-rouge">main</code> starts the deploy workflow. The building happens on the server, so all the workflow does is open an SSH connection with a key that can only do one thing:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre>restrict,command="/srv/ns95/deploy/deploy.sh" ssh-ed25519 AAAA... github-actions deploy (forced command)
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">command=</code> forces that script to run whatever the client asks for, and <code class="language-plaintext highlighter-rouge">restrict</code> turns off port forwarding, agent forwarding and the terminal. I tested the forwarding part: asking for a tunnel with that key gets <code class="language-plaintext highlighter-rouge">administratively prohibited</code>. The workflow also pins the server’s host key, so a server pretending to be mine would be refused:</p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="rouge-code"><pre><span class="pi">-</span> <span class="na">name</span><span class="pi">:</span> <span class="s">Deploy over SSH</span>
+  <span class="na">env</span><span class="pi">:</span>
+    <span class="na">DEPLOY_SSH_KEY</span><span class="pi">:</span> <span class="s">$</span>
+  <span class="na">run</span><span class="pi">:</span> <span class="pi">|</span>
+    <span class="s">install -m 700 -d ~/.ssh</span>
+    <span class="s">printf '%s\n' "$DEPLOY_SSH_KEY" &gt; ~/.ssh/deploy</span>
+    <span class="s">chmod 600 ~/.ssh/deploy</span>
+    <span class="s">echo "&lt;server ip&gt; ssh-ed25519 AAAA..." &gt; ~/.ssh/known_hosts</span>
+    <span class="s">ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes ns95@&lt;server ip&gt;</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<h3 id="deploysh">deploy.sh</h3>
+
+<p>The script on the server fetches <code class="language-plaintext highlighter-rouge">main</code>, rebuilds, checks that it came up healthy, and if it didn’t, goes back to the commit it was on before (shortened):</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+</pre></td><td class="rouge-code"><pre>main<span class="o">()</span> <span class="o">{</span>
+    <span class="nb">cd</span> /srv/ns95
+    <span class="c"># One deploy at a time, whether from GitHub or by hand.</span>
+    <span class="nb">exec </span>9&gt;/tmp/ns95-deploy.lock
+    flock <span class="nt">-n</span> 9 <span class="o">||</span> <span class="o">{</span> <span class="nb">echo</span> <span class="s2">"Another deploy is running."</span><span class="p">;</span> <span class="nb">exit </span>1<span class="p">;</span> <span class="o">}</span>
+
+    <span class="nv">prev</span><span class="o">=</span><span class="si">$(</span>git rev-parse HEAD<span class="si">)</span>
+    git fetch <span class="nt">-q</span> origin main
+    git reset <span class="nt">-q</span> <span class="nt">--hard</span> origin/main
+    build_up
+
+    <span class="k">if </span>healthy<span class="p">;</span> <span class="k">then
+        </span>docker image prune <span class="nt">-f</span> <span class="o">&gt;</span>/dev/null
+        cert_ok
+    <span class="k">else
+        </span>git reset <span class="nt">-q</span> <span class="nt">--hard</span> <span class="s2">"</span><span class="nv">$prev</span><span class="s2">"</span>
+        build_up
+        <span class="nb">exit </span>1
+    <span class="k">fi</span>
+<span class="o">}</span>
+
+main <span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span><span class="p">;</span> <span class="nb">exit</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">healthy</code> asks for <code class="language-plaintext highlighter-rouge">/api/health</code> through nginx, the same way a visitor would, with <code class="language-plaintext highlighter-rouge">curl --resolve</code> pointing the real host name at <code class="language-plaintext highlighter-rouge">127.0.0.1</code>. The endpoint only says <code class="language-plaintext highlighter-rouge">"db":"up"</code> when nginx, the BFF, the API and MongoDB all answer, and the script gives it 24 tries, 5 seconds apart. A failed deploy exits with 1, which turns the GitHub run red, and GitHub emails me.</p>
+
+<p><code class="language-plaintext highlighter-rouge">cert_ok</code> makes the deploy fail when the certificate has less than 14 days left. Let’s Encrypt stopped sending expiry emails in 2025, so a broken renewal would otherwise go unnoticed until browsers start refusing the site.</p>
+
+<p>The last line, <code class="language-plaintext highlighter-rouge">main "$@"; exit</code>, is there because of <code class="language-plaintext highlighter-rouge">git reset --hard</code>. The reset can replace <code class="language-plaintext highlighter-rouge">deploy.sh</code> itself while it’s running, and <code class="language-plaintext highlighter-rouge">sh</code> reads a script from disk as it goes, so it could carry on in the middle of the new file. A function is parsed completely before it runs, and the <code class="language-plaintext highlighter-rouge">exit</code> on the same line means <code class="language-plaintext highlighter-rouge">sh</code> never reads further.</p>
+
+<p>Both failure cases were tested before the workflow’s first run. Two deploys started at the same moment:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre>[A] Another deploy is running.
+[B] Deploying 43b155e Merge pull request #10 from Roko191/dev (was 43b155e)
+[B] Deployed 43b155e, healthy.
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>For the rollback, I ran a copy of the script whose health check asked for an endpoint that doesn’t exist. It reported the update as unhealthy, reset to the previous commit, rebuilt, and exited with 1. Because the copy’s check could never pass, it also called the rolled-back version unhealthy, but the live panel kept answering its health check with <code class="language-plaintext highlighter-rouge">"db":"up"</code> throughout.</p>
+
+<p>Since the first deploy on 27 November there have been 9 production deploys, all green. Getting from the merge to a healthy panel takes 36 to 81 seconds, with a median of 55.</p>
+
+<h2 id="android-releases">Android releases</h2>
+
+<p>The Android app is a Capacitor build of the same React app. Pushing a tag like <code class="language-plaintext highlighter-rouge">v1.1.0</code> on <code class="language-plaintext highlighter-rouge">main</code> starts a workflow that:</p>
+
+<ol>
+  <li>Works out the <code class="language-plaintext highlighter-rouge">versionCode</code> from the tag (<code class="language-plaintext highlighter-rouge">MAJOR*10000 + MINOR*100 + PATCH</code>), since Android only installs an update with a higher one.</li>
+  <li>Builds the production APK, signed with a key stored in repository secrets.</li>
+  <li>Checks that the APK’s signing certificate matches the production key’s fingerprint. Phones only accept an update signed with the same key as the installed app, so a wrong or swapped secret would ship an APK nobody can update to. The workflow stops before that can happen.</li>
+  <li>Publishes a GitHub Release with the APK and a <code class="language-plaintext highlighter-rouge">SHA256SUMS</code> file.</li>
+  <li>Uploads the APK to the server, where the panel serves it at <code class="language-plaintext highlighter-rouge">/apk</code> to logged-in users.</li>
+</ol>
+
+<p>The upload reuses the deploy key instead of adding a second one. The client asks for the command <code class="language-plaintext highlighter-rouge">apk</code>, and since the key’s forced command is <code class="language-plaintext highlighter-rouge">deploy.sh</code>, the script reads what was asked for from <code class="language-plaintext highlighter-rouge">SSH_ORIGINAL_COMMAND</code>:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="k">if</span> <span class="o">[</span> <span class="s2">"</span><span class="k">${</span><span class="nv">SSH_ORIGINAL_COMMAND</span><span class="k">:-}</span><span class="s2">"</span> <span class="o">=</span> apk <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">exec</span> <span class="s2">"</span><span class="si">$(</span><span class="nb">dirname</span> <span class="s2">"</span><span class="nv">$0</span><span class="s2">"</span><span class="si">)</span><span class="s2">/receive-apk.sh"</span>
+<span class="k">fi</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">receive-apk.sh</code> reads the APK from stdin, refuses anything over 100 MB or anything that doesn’t start with the zip signature <code class="language-plaintext highlighter-rouge">PK\3\4</code>, and replaces the old file with a single <code class="language-plaintext highlighter-rouge">mv</code>, so a download that’s already running keeps the old file. Five versions have been released this way so far. A release build takes under 4 minutes.</p>
+
+<h2 id="backups">Backups</h2>
+
+<p>The <code class="language-plaintext highlighter-rouge">backup</code> container runs <code class="language-plaintext highlighter-rouge">mongodump</code> once a day into a plain folder on the host, and keeps the last 14 dumps. Each dump is written to a <code class="language-plaintext highlighter-rouge">.part</code> file and renamed when it’s complete, so a half-written file never looks like a backup. The folder is outside Docker on purpose: <code class="language-plaintext highlighter-rouge">docker compose down -v</code> deletes the database volume, and it must not be able to take the backups with it.</p>
+
+<p>An hour after each dump, the <code class="language-plaintext highlighter-rouge">offsite</code> container copies the folder to a Backblaze B2 bucket through an rclone <code class="language-plaintext highlighter-rouge">crypt</code> remote, which encrypts file names as well as contents before anything leaves the server. The command is <code class="language-plaintext highlighter-rouge">rclone copy</code> and not <code class="language-plaintext highlighter-rouge">sync</code>, so a wiped folder on the server doesn’t empty the bucket. The B2 key can list and write but can’t delete or read. If someone broke into the server, they still couldn’t erase the off-site history or read it. A lifecycle rule in the bucket removes copies after 30 days.</p>
+
+<p>Before importing the salon’s real price list into production, I took an extra dump and checked it with <code class="language-plaintext highlighter-rouge">mongorestore --dryRun</code>. The database is small: all nine dumps on the server add up to 84 KB.</p>
+
+<h2 id="logs">Logs</h2>
+
+<p>The salon sees an activity log inside the app: who added, moved or deleted what, logins, and errors in plain Croatian. MongoDB deletes entries after a year. I read <code class="language-plaintext highlighter-rouge">api.log</code> and <code class="language-plaintext highlighter-rouge">bff.log</code> on the host, one JSON line per entry, rotated at 10 MB with five gzipped files kept.</p>
+
+<p>Each request gets a short ID, and an error in the activity log ends with it (“Šifra: 3f9a1c”). When the owner sends me a screenshot of an error, one command finds every line of that request in both services:</p>
+
+<div class="language-sh highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="nb">grep </span>3f9a1c /srv/ns95-logs/<span class="k">*</span>.log
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">docker compose logs</code> only shows warnings and errors, and it loses even those when a deploy replaces a container. The files on the host keep everything.</p>
+
+<h2 id="sms-and-email-through-infobip">SMS and email through Infobip</h2>
+
+<p>Reminders go out through Infobip’s SMS API, and staff invitations go out by email through Infobip’s SMTP server (<code class="language-plaintext highlighter-rouge">smtp-api.infobip.com:587</code>, with TLS required). The sending domain’s SPF, DKIM and DMARC records are in Cloudflare and verified. Automatic SMS is off unless the server’s <code class="language-plaintext highlighter-rouge">.env</code> turns it on, and on my laptop a test mode writes every message to the log instead of sending it. The development database has realistic-looking phone numbers, and none of them should ever get a text.</p>
+
+<h2 id="whats-still-missing">What’s still missing</h2>
+
+<ul>
+  <li>It’s one server. If the VPS dies, the panel is down until I rebuild it from git, a saved copy of <code class="language-plaintext highlighter-rouge">.env</code> and the B2 dumps.</li>
+  <li>Nothing alerts me when a backup fails. I check the <code class="language-plaintext highlighter-rouge">backup</code> and <code class="language-plaintext highlighter-rouge">offsite</code> logs and the bucket by hand.</li>
+  <li><code class="language-plaintext highlighter-rouge">backup</code> and <code class="language-plaintext highlighter-rouge">offsite</code> run on their own timers, so if one restarts alone they drift apart and a dump can wait up to a day for its upload. A host cron job running both would fix that, and so far it hasn’t mattered.</li>
+</ul>]]></content><author><name>Roko191</name></author><category term="devops" /><category term="docker" /><category term="nginx" /><category term="github-actions" /><category term="linux" /><category term="backups" /><summary type="html"><![CDATA[The production setup behind a salon booking panel: Docker Compose on an Ubuntu 24.04 VPS, nginx with a DNS-01 wildcard certificate, SSH hardening and unattended upgrades, GitHub Actions CI and deploys over a forced-command SSH key, health checks with automatic rollback, Android APK releases, mongodump backups encrypted to Backblaze B2 with rclone, and structured logs.]]></summary></entry><entry><title type="html">Upgrading Nextcloud from 21 to 35 (and Ubuntu 20.04 to 24.04)</title><link href="https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35/" rel="alternate" type="text/html" title="Upgrading Nextcloud from 21 to 35 (and Ubuntu 20.04 to 24.04)" /><published>2026-12-03T00:00:00+00:00</published><updated>2026-12-03T00:00:00+00:00</updated><id>https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35</id><content type="html" xml:base="https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35/"><![CDATA[<p>The Formula Student team I’m part of runs a self-hosted Nextcloud for files, Deck boards, calendars and Talk. It was stuck on Nextcloud 21.0.9 running on PHP 7.4 and Ubuntu 20.04.6 LTS, all three long out of support.</p>
 
 <p>Nextcloud can’t skip major versions, so getting to the current release means fourteen upgrades in a row, plus two Ubuntu release upgrades in between to get a PHP that newer Nextcloud versions accept. I didn’t want to try that for the first time on a server people use every day, so I rebuilt the same stack in a VM and rehearsed the whole path there. These are my notes from it.</p>
 
