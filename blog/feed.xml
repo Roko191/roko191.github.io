@@ -1,4 +1,108 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://roko191.github.io//blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://roko191.github.io//blog/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-03T22:00:06+00:00</updated><id>https://roko191.github.io//blog/feed.xml</id><title type="html">ROKO191.GITHUB.IO/BLOG</title><subtitle>Personal blog by Roko191</subtitle><author><name>Roko191</name></author><entry><title type="html">Upgrading Nextcloud from 21 to 35 (and Ubuntu 20.04 to 24.04)</title><link href="https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35/" rel="alternate" type="text/html" title="Upgrading Nextcloud from 21 to 35 (and Ubuntu 20.04 to 24.04)" /><published>2026-12-03T00:00:00+00:00</published><updated>2026-12-03T00:00:00+00:00</updated><id>https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35</id><content type="html" xml:base="https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35/"><![CDATA[<p>The Formula Student team I’m part of runs a self-hosted Nextcloud for files, Deck boards, calendars and Talk. It was stuck on Nextcloud 21.0.9 running on PHP 7.4 and Ubuntu 20.04.6 LTS, all three long out of support.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en"><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://roko191.github.io//blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://roko191.github.io//blog/" rel="alternate" type="text/html" hreflang="en" /><updated>2026-12-04T10:14:32+00:00</updated><id>https://roko191.github.io//blog/feed.xml</id><title type="html">ROKO191.GITHUB.IO/BLOG</title><subtitle>Personal blog by Roko191</subtitle><author><name>Roko191</name></author><entry><title type="html">A booking panel for beauty salons, built inside a working one</title><link href="https://roko191.github.io//blog/2026/12/04/a-booking-panel-for-beauty-salons/" rel="alternate" type="text/html" title="A booking panel for beauty salons, built inside a working one" /><published>2026-12-04T00:00:00+00:00</published><updated>2026-12-04T00:00:00+00:00</updated><id>https://roko191.github.io//blog/2026/12/04/a-booking-panel-for-beauty-salons</id><content type="html" xml:base="https://roko191.github.io//blog/2026/12/04/a-booking-panel-for-beauty-salons/"><![CDATA[<p>For the past two years I’ve been building the booking system for a nail studio in Croatia, Nails Studio 95. It started as a calendar and grew as problems came up in the salon: clients forgetting their appointments, gift cards that needed tracking, and prices that have to be shown the way Croatian law asks.</p>
+
+<p>The salon uses it every day, and now I want to offer it to other salons. Each salon gets its own copy with its own name, logo, colors, web address and phone app, set up and adjusted to how it works. The screenshots below come from a demo with made-up clients.</p>
+
+<h2 id="home-screen">Home screen</h2>
+
+<p>The home screen opens on today: how much has been earned so far, what is still planned, and the day’s appointments on a timeline with a line for the current time. If a client has said they can’t come, that is at the top in red, with their reason and a button that opens the appointment.</p>
+
+<p><a href="/blog/assets/img/salon-panel/home.webp" class="glightbox"><img src="/blog/assets/img/salon-panel/home.webp" alt="Home screen with a cancelled appointment at the top and today's earnings timeline" /></a></p>
+
+<h2 id="booking">Booking</h2>
+
+<p>The calendar shows the whole month, and each day either as a timetable or as a list. To book, you pick the client and the services from your price list. The panel works out when the appointment ends from how long each service takes and adds up the price, which you can still change for a discount. If the new appointment overlaps another one, it asks before saving.</p>
+
+<p>When a client doesn’t turn up, one button marks it. The appointment stays in the calendar but doesn’t count toward earnings, and the client’s page shows how many times it has happened.</p>
+
+<p><a href="/blog/assets/img/salon-panel/calendar.webp" class="glightbox"><img src="/blog/assets/img/salon-panel/calendar.webp" alt="Day view of the booking calendar with confirmed, unconfirmed and cancelled appointments" /></a></p>
+
+<h2 id="reminders-clients-can-answer">Reminders clients can answer</h2>
+
+<p>Before every appointment the client gets a text reminder, as early as you choose, from one hour to two days before. The message has a link. The client opens it and taps to confirm, or to say they can’t come, with a reason if they want to give one.</p>
+
+<p>The answer shows up in the calendar straight away: a check mark when they confirm, a triangle while they haven’t answered yet, a red cross when they can’t come.</p>
+
+<p>If you move an appointment the client was already texted about, they get a new message with the new time and a new link. If you delete it, they get a message saying it is cancelled. You can switch texts off for any client who doesn’t want them.</p>
+
+<p><a href="/blog/assets/img/salon-panel/confirm.webp" class="glightbox"><img src="/blog/assets/img/salon-panel/confirm.webp" alt="The page a client sees after opening the link in the reminder" /></a></p>
+
+<h2 id="clients">Clients</h2>
+
+<p>Every client has a page showing how many times they’ve come, how much they’ve spent in total and on average, how often they come, which services they book most, when their next appointment is and how many they’ve missed. Their past and upcoming appointments are listed underneath, and you can move an upcoming one from there.</p>
+
+<p><a href="/blog/assets/img/salon-panel/client.webp" class="glightbox"><img src="/blog/assets/img/salon-panel/client.webp" alt="A client's page with visits, total spent, how often they come and upcoming appointments" /></a></p>
+
+<h2 id="price-list">Price list</h2>
+
+<p>The price list holds services and products, with prices, durations and tags to search by. When a price changes, the old one goes into a history with its dates, and appointments that were already booked keep the price they were booked at. Things you stop offering are archived instead of deleted, so old appointments and gift cards still show them.</p>
+
+<p>Each price also shows its base price (bazna cijena), the price on the date set by the Croatian rules on displaying base prices. When the state announces a new date, you change it in the settings and the panel works out every base price again from the price history.</p>
+
+<p><a href="/blog/assets/img/salon-panel/price-list.webp" class="glightbox"><img src="/blog/assets/img/salon-panel/price-list.webp" alt="Price list with durations, tags and base prices" /></a></p>
+
+<h2 id="gift-cards">Gift cards</h2>
+
+<p>A gift card holds either an amount or specific services and products. Each one has a QR code and a short code, and prints on a 100 × 150 mm card. When a client brings one in, you scan it with the camera or type the code, and the panel says whether it is valid and what is left on it.</p>
+
+<p>You can take part of the amount and leave the rest, tick off services one at a time, top it up, extend the expiry date or deactivate it. Every use is listed with its date.</p>
+
+<p><a href="/blog/assets/img/salon-panel/gift-card.webp" class="glightbox"><img src="/blog/assets/img/salon-panel/gift-card.webp" alt="A gift card with its QR code, code and the services left to use" /></a></p>
+
+<h2 id="statistics">Statistics</h2>
+
+<p>Pick a day, week, month or year to see what you earned, how many appointments and clients you had, and how many hours you worked. Charts show which services were booked most and the busiest days and hours. Below them are your top clients, how many are regulars, how many haven’t been back for two months, what was sold and used on gift cards, and how many reminders went out.</p>
+
+<p><a href="/blog/assets/img/salon-panel/statistics.webp" class="glightbox"><img src="/blog/assets/img/salon-panel/statistics.webp" alt="Statistics for a month: earnings, appointments, hours worked, services booked and the busiest days and hours" /></a></p>
+
+<h2 id="on-the-phone">On the phone</h2>
+
+<p>The panel is also an Android app with the salon’s name on it, laid out for touch and able to do everything the web version does. After a few minutes in the background it locks and opens again with a PIN or fingerprint, so it can stay on the counter. The password is only needed again after six months without opening the app. On an iPhone the panel works in the browser.</p>
+
+<div class="gallery">
+  <a href="/blog/assets/img/salon-panel/phone-home.webp" class="glightbox">
+    <img src="/blog/assets/img/salon-panel/phone-home.webp" alt="The home screen in the Android app" style="aspect-ratio: auto;" />
+  </a>
+  <a href="/blog/assets/img/salon-panel/phone-day.webp" class="glightbox">
+    <img src="/blog/assets/img/salon-panel/phone-day.webp" alt="A day of appointments in the Android app" style="aspect-ratio: auto;" />
+  </a>
+</div>
+
+<h2 id="look-and-layout">Look and layout</h2>
+
+<p>You can pick a light or dark theme and your own main color, make the text larger or raise the contrast, reorder the tiles on the home screen, and put the menu along the top or down the side. An accessibility button on every screen changes the same settings on the spot. In December the panel puts up holiday decorations, which you can switch off.</p>
+
+<p><a href="/blog/assets/img/salon-panel/settings.webp" class="glightbox"><img src="/blog/assets/img/salon-panel/settings.webp" alt="Appearance settings: theme, contrast, size and main color" /></a></p>
+
+<h2 id="log-staff-accounts-and-backups">Log, staff accounts and backups</h2>
+
+<p>The panel keeps a log of who added, moved or deleted what, and of every text that went out or failed, written in plain words and kept for a year. Staff are invited by email and choose their own password, and only the owner can remove someone. The database is backed up every day, with an encrypted copy kept off the server. A help section in Croatian explains every screen step by step.</p>
+
+<h2 id="whats-next">What’s next</h2>
+
+<p>The panel already records what each client had done and what it cost. Next I want to add the money side, so a salon doesn’t need a second program at the till:</p>
+
+<ul>
+  <li>receipts (računi) made from the appointment, with the services and price already filled in, printed or emailed to the client</li>
+  <li>fiscalization (fiskalizacija) of every receipt with the Tax Administration as it is issued, with its JIR and ZKI codes, as Croatian law requires</li>
+  <li>card payments for an appointment taken from the panel, so the amount charged always matches the receipt</li>
+  <li>bookkeeping (knjigovodstvo) kept from the receipts automatically, with a summary for any month or year to hand to the accountant</li>
+</ul>
+
+<p>None of this is in the panel yet.</p>
+
+<h2 id="using-it-in-your-salon">Using it in your salon</h2>
+
+<p>For a new salon I put your name, logo and colors everywhere, including the text messages and the confirmation page, give the panel its own web address, build the Android app under your name and enter your price list. After that there’s a monthly fee that covers hosting, backups, updates and support. If your salon works in a way the panel doesn’t cover yet, I can build that part for you.</p>
+
+<p>Good to know before asking:</p>
+
+<ul>
+  <li>The panel is in Croatian and works in euros.</li>
+  <li>The salon enters appointments. There is no public page where clients book themselves.</li>
+  <li>It isn’t a marketplace: you pay no commission on clients, and your clients never see other salons.</li>
+</ul>
+
+<p>If you run a salon and want to see it working, send me a message on <a href="https://www.linkedin.com/in/roko-vukovic-61660a40a">LinkedIn</a>.</p>]]></content><author><name>Roko191</name></author><category term="salon" /><category term="booking" /><category term="sms" /><category term="product" /><summary type="html"><![CDATA[A booking and client management panel for beauty and nail salons: calendar, automatic SMS reminders with confirm and decline links, client history, gift cards with QR codes, base prices, statistics and an Android app with PIN lock. Set up and tailored for each salon.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="https://roko191.github.io//blog/assets/img/salon-panel/calendar.webp" /><media:content medium="image" url="https://roko191.github.io//blog/assets/img/salon-panel/calendar.webp" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Upgrading Nextcloud from 21 to 35 (and Ubuntu 20.04 to 24.04)</title><link href="https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35/" rel="alternate" type="text/html" title="Upgrading Nextcloud from 21 to 35 (and Ubuntu 20.04 to 24.04)" /><published>2026-12-03T00:00:00+00:00</published><updated>2026-12-03T00:00:00+00:00</updated><id>https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35</id><content type="html" xml:base="https://roko191.github.io//blog/2026/12/03/upgrading-nextcloud-21-to-35/"><![CDATA[<p>The Formula Student team I’m part of runs a self-hosted Nextcloud for files, Deck boards, calendars and Talk. It was stuck on Nextcloud 21.0.9 running on PHP 7.4 and Ubuntu 20.04.6 LTS, all three long out of support.</p>
 
 <p>Nextcloud can’t skip major versions, so getting to the current release means fourteen upgrades in a row, plus two Ubuntu release upgrades in between to get a PHP that newer Nextcloud versions accept. I didn’t want to try that for the first time on a server people use every day, so I rebuilt the same stack in a VM and rehearsed the whole path there. These are my notes from it.</p>
 
